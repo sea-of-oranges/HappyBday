@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5e9d1">
+    <title>For My Big Sis ♡</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background: #f5e9d1;
+        color: #fff8e9;
+        font-family: "Marker Felt", "Chalkboard", "Comic Sans MS", cursive;
+      }
+
+      .birthday {
+        position: relative;
+        display: grid;
+        min-height: 100svh;
+        overflow: hidden;
+        place-items: center;
+        isolation: isolate;
+      }
+
+      .birthday__video,
+      .birthday__shade {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .birthday__video {
+        object-fit: contain;
+        object-position: center;
+        background: #f5e9d1;
+      }
+
+      .birthday__shade {
+        background: linear-gradient(180deg, rgb(43 35 29 / 18%), transparent 35%, rgb(43 35 29 / 24%));
+      }
+
+      .little-note {
+        position: absolute;
+        top: clamp(1.5rem, 5vw, 3rem);
+        left: clamp(1.5rem, 6vw, 4rem);
+        margin: 0;
+        font-size: clamp(1.2rem, 3vw, 1.8rem);
+        transform: rotate(-4deg);
+        text-shadow: 1px 2px 4px rgb(52 39 30 / 55%);
+      }
+
+      .doodle {
+        position: absolute;
+        top: clamp(1.5rem, 5vw, 3rem);
+        right: clamp(1.5rem, 6vw, 4rem);
+        width: 3.5rem;
+        color: #fff4d8;
+        filter: drop-shadow(1px 2px 2px rgb(52 39 30 / 45%));
+        transform: rotate(12deg);
+      }
+
+      .message-link {
+        position: absolute;
+        bottom: clamp(2.5rem, 9vh, 5rem);
+        display: inline-flex;
+        max-width: calc(100% - 2rem);
+        align-items: center;
+        gap: 0.45rem;
+        color: #fff8e9;
+        font-size: clamp(1rem, 3.5vw, 1.2rem);
+        text-align: center;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.25em;
+        text-shadow: 1px 2px 4px rgb(52 39 30 / 65%);
+        transition: opacity 180ms ease;
+      }
+
+      .message-link[hidden] {
+        display: none;
+      }
+
+      .message-link [lang="zh"] {
+        font-family: "Wawati SC", "YouYuan", "HanziPen SC", "HanziPen TC", "Comic Sans MS", cursive;
+        font-size: 1.14em;
+      }
+
+      .message-link:not([hidden]) {
+        animation: pop-in 650ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+      }
+
+      .message-link:hover {
+        opacity: 0.78;
+      }
+
+      .message-link:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 5px;
+      }
+
+      @keyframes pop-in {
+        from {
+          opacity: 0;
+          transform: translateY(14px) rotate(4deg) scale(0.85);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0) rotate(-1deg) scale(1);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="birthday">
+      <video
+        class="birthday__video"
+        id="birthday-video"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        aria-label="A birthday video for my sister"
+      >
+        <source src="Birthday.mp4" type="video/mp4">
+      </video>
+      <div class="birthday__shade" aria-hidden="true"></div>
+      <p class="little-note">for my big sis ♡</p>
+      <svg class="doodle" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 5 37 25 57 16 42 32 59 44 38 40 33 60 28 40 7 48 22 32 6 19 27 25Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+        <path d="m31 16 2 12 12-5-9 10 10 7-13-2-2 11-3-12-11 5 8-10-9-7 12 3Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+      </svg>
+      <a class="message-link" id="message-link" href="message.html" hidden>
+        <span lang="en">Message from</span>
+        <span lang="zh">你亲爱的老妹</span>
+        <span aria-hidden="true">♡</span>
+      </a>
+    </main>
+
+    <script>
+      const video = document.querySelector("#birthday-video");
+      const messageLink = document.querySelector("#message-link");
+
+      video.addEventListener("ended", () => {
+        video.pause();
+        messageLink.hidden = false;
+      });
+    </script>
+  </body>
+</html>

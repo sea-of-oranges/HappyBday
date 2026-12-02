@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8efd9">
+    <title>A Little Note ♡</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        min-width: 320px;
+        min-height: 100svh;
+        margin: 0;
+        padding: clamp(1rem, 3vw, 2rem);
+        align-items: center;
+        justify-content: center;
+        background:
+          repeating-linear-gradient(0deg, transparent 0 31px, rgb(156 130 93 / 9%) 32px),
+          #f8efd9;
+        color: #554b3d;
+        font-family: "Marker Felt", "Chalkboard", "Comic Sans MS", cursive;
+      }
+
+      .birthday-layout {
+        display: grid;
+        width: min(100%, 940px);
+        grid-template-columns: minmax(0, 1fr) 210px;
+        align-items: center;
+        gap: clamp(1.5rem, 5vw, 3.5rem);
+      }
+
+      .note {
+        width: 100%;
+        padding: clamp(1.75rem, 7vw, 3.25rem);
+        border: 2px dashed #9a8060;
+        border-radius: 2rem 1.5rem 2.2rem 1.7rem;
+        background: rgb(255 251 237 / 84%);
+        box-shadow: 4px 6px 0 rgb(130 106 75 / 14%);
+        text-align: center;
+        transform: rotate(-1deg);
+      }
+
+      .note__content {
+        font-family: "Wawati SC", "YouYuan", "HanziPen SC", "HanziPen TC", "Comic Sans MS", cursive;
+        font-size: clamp(1.08rem, 4vw, 1.3rem);
+        line-height: 1.9;
+      }
+
+      .heart {
+        width: 2.5rem;
+        margin: 0 auto 1rem;
+        color: #bd7868;
+        transform: rotate(-8deg);
+      }
+
+      h1 {
+        margin: 0 0 1.1rem;
+        font-size: clamp(1.85rem, 7vw, 2.7rem);
+        font-weight: 400;
+        line-height: 1.4;
+      }
+
+      .note__content p {
+        margin: 0.6rem 0;
+      }
+
+      .come-back {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.2em;
+        cursor: pointer;
+      }
+
+      .come-back:focus-visible {
+        outline: 2px solid #bd7868;
+        outline-offset: 3px;
+      }
+
+      .aside {
+        color: #9a6259;
+        font-size: 0.92em;
+      }
+
+      .aside[hidden] {
+        display: none;
+      }
+
+      .return-link {
+        display: inline-block;
+        margin-top: 1.7rem;
+        padding: 0.65rem 1.1rem;
+        border: 2px solid #806b50;
+        border-radius: 45% 55% 48% 52%;
+        color: #554b3d;
+        font-size: 1rem;
+        text-decoration: none;
+        transform: rotate(1deg);
+        transition: transform 180ms ease;
+      }
+
+      .return-link:hover {
+        transform: rotate(-2deg) translateY(-2px);
+      }
+
+      .return-link:focus-visible {
+        outline: 3px solid #bd7868;
+        outline-offset: 4px;
+      }
+
+      .gift-area {
+        display: grid;
+        justify-items: center;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .gift {
+        display: grid;
+        width: 170px;
+        min-height: 190px;
+        padding: 0.8rem;
+        justify-items: center;
+        align-content: center;
+        gap: 0.5rem;
+        border: 0;
+        background: transparent;
+        color: #675440;
+        font: inherit;
+        cursor: pointer;
+        transform: rotate(3deg);
+        transition: transform 180ms ease;
+      }
+
+      .gift:hover {
+        transform: rotate(-3deg) translateY(-4px);
+      }
+
+      .gift:focus-visible {
+        outline: 2px dashed #9a8060;
+        outline-offset: 3px;
+        border-radius: 1rem;
+      }
+
+      .gift svg {
+        width: 135px;
+        overflow: visible;
+        color: #bc7868;
+        filter: drop-shadow(2px 3px 0 rgb(130 106 75 / 14%));
+      }
+
+      .gift__hint {
+        font-size: 0.92rem;
+      }
+
+      .gift-message {
+        max-width: 230px;
+        padding: 1rem 1.2rem;
+        border: 2px dashed #bc7868;
+        border-radius: 1rem 1.3rem 0.9rem 1.2rem;
+        background: #fffbed;
+        color: #8d5c51;
+        font-family: "Wawati SC", "YouYuan", "HanziPen SC", "HanziPen TC", "Comic Sans MS", cursive;
+        font-size: 1.12rem;
+        line-height: 1.8;
+        transform: rotate(-2deg);
+        box-shadow: 3px 4px 0 rgb(130 106 75 / 14%);
+      }
+
+      .gift-message[hidden] {
+        display: none;
+      }
+
+      .gift-message:not([hidden]) {
+        animation: gift-open 650ms cubic-bezier(0.2, 0.8, 0.3, 1.15) both;
+      }
+
+      @keyframes gift-open {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.75) rotate(5deg);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1) rotate(-2deg);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .birthday-layout {
+          width: min(100%, 520px);
+          grid-template-columns: 1fr;
+          gap: 1.75rem;
+        }
+
+        .gift-area {
+          grid-template-columns: auto minmax(0, 1fr);
+          justify-content: center;
+          gap: 0.5rem;
+          text-align: left;
+        }
+
+        .gift {
+          width: 140px;
+          min-height: 150px;
+        }
+
+        .gift svg {
+          width: 105px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="birthday-layout">
+      <article class="note">
+        <svg class="heart" viewBox="0 0 40 36" fill="none" aria-hidden="true">
+          <path d="M20 32S3 22 3 11C3 1 16 1 20 10 24 1 37 1 37 11 37 22 20 32 20 32Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </svg>
+        <h1 class="note__content">Heyy 恭喜你老姐!! 生日快乐🎂～finally 18岁啦</h1>
+        <section class="note__content" lang="zh" aria-label="生日祝福">
+          <p>给你一点实用的祝福：</p>
+          <p>祝你接下来的大学生活可以稍微轻松一点，考试考 average 以上，不挂科，顺利苟到大二。加油!!!!</p>
+          <p>身体(&心理)健康还是很重要的，所以这个你也要注意一下!!!! 这个网站本来想做的复杂一点的哈哈哈，最近有点忙 凑合凑合...<button class="come-back" id="come-back" type="button" aria-expanded="false" aria-controls="sister-aside">然后记得常回来</button><span class="aside" id="sister-aside" hidden>（否则我真受不了老爸老妈）</span>。</p>
+        </section>
+        <a class="return-link" href="index.html">← back to the front page</a>
+      </article>
+      <aside class="gift-area">
+        <button class="gift" id="gift" type="button" aria-expanded="false" aria-controls="gift-message" aria-label="A birthday present. Double-click to open">
+          <svg viewBox="0 0 140 150" fill="none" aria-hidden="true">
+            <path d="M20 57 118 55 115 131 25 134 20 57Z" fill="#f3d9b8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+            <path d="m18 51 103-2 2 22-103 3-2-23Z" fill="#f7e8ce" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+            <path d="m59 51 2 81m19-82-1 81" stroke="#bc7868" stroke-linecap="round" stroke-width="7"/>
+            <path d="M69 50C38 51 39 22 54 25c12 2 16 16 16 25Zm1 0c31 1 30-28 15-25-12 2-16 16-16 25Z" fill="#efb2a1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+            <path d="m29 91 8 1m67 28 7-2M14 105l-5 3m110-36 6 2" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+          </svg>
+          <span class="gift__hint">double-click to open ♡</span>
+        </button>
+        <p class="gift-message" id="gift-message" lang="zh" role="status" hidden>生日快乐!!你的礼物是......100块(考虑到我的经济情况 还挺多的了嘿嘿)</p>
+      </aside>
+    </main>
+    <script>
+      const comeBack = document.querySelector("#come-back");
+      const aside = document.querySelector("#sister-aside");
+      const gift = document.querySelector("#gift");
+      const giftMessage = document.querySelector("#gift-message");
+      let hideAsideTimeout;
+
+      function revealAside() {
+        window.clearTimeout(hideAsideTimeout);
+        aside.hidden = false;
+        comeBack.setAttribute("aria-expanded", "true");
+        hideAsideTimeout = window.setTimeout(() => {
+          aside.hidden = true;
+          comeBack.setAttribute("aria-expanded", "false");
+        }, 5000);
+      }
+
+      comeBack.addEventListener("dblclick", revealAside);
+      comeBack.addEventListener("click", (event) => {
+        if (event.detail === 0) revealAside();
+      });
+
+      function openGift() {
+        giftMessage.hidden = false;
+        gift.setAttribute("aria-expanded", "true");
+      }
+
+      gift.addEventListener("dblclick", openGift);
+      gift.addEventListener("click", (event) => {
+        if (event.detail === 0) openGift();
+      });
+    </script>
+  </body>
+</html>
