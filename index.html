@@ -67,6 +67,32 @@
         transform: rotate(12deg);
       }
 
+      .music-toggle {
+        position: absolute;
+        z-index: 1;
+        top: clamp(5.5rem, 11vh, 7rem);
+        right: clamp(1.25rem, 5vw, 4rem);
+        padding: 0.35rem 0.2rem;
+        border: 0;
+        border-bottom: 1px dashed currentColor;
+        background: transparent;
+        color: #fff8e9;
+        font: inherit;
+        font-size: 0.95rem;
+        text-shadow: 1px 2px 4px rgb(52 39 30 / 65%);
+        cursor: pointer;
+      }
+
+      .music-toggle:disabled {
+        cursor: default;
+        opacity: 0.7;
+      }
+
+      .music-toggle:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 4px;
+      }
+
       .message-link {
         position: absolute;
         bottom: clamp(2.5rem, 9vh, 5rem);
@@ -147,6 +173,10 @@
         <path d="M32 5 37 25 57 16 42 32 59 44 38 40 33 60 28 40 7 48 22 32 6 19 27 25Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
         <path d="m31 16 2 12 12-5-9 10 10 7-13-2-2 11-3-12-11 5 8-10-9-7 12 3Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
       </svg>
+      <button class="music-toggle" type="button" data-music-toggle aria-pressed="false">
+        <span aria-hidden="true">♫</span>
+        <span data-music-label>play a little tune</span>
+      </button>
       <a class="message-link" id="message-link" href="message.html" hidden>
         <span lang="en">Message from</span>
         <span lang="zh">你亲爱的老妹</span>
@@ -163,5 +193,6 @@
         messageLink.hidden = false;
       });
     </script>
+    <script src="music.js"></script>
   </body>
 </html>

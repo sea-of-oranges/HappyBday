@@ -33,6 +33,31 @@
         gap: clamp(1.5rem, 5vw, 3.5rem);
       }
 
+      .music-toggle {
+        position: fixed;
+        z-index: 1;
+        top: 0.75rem;
+        right: 1rem;
+        padding: 0.35rem 0.2rem;
+        border: 0;
+        border-bottom: 1px dashed #9a8060;
+        background: #f8efd9;
+        color: #554b3d;
+        font: inherit;
+        font-size: 0.95rem;
+        cursor: pointer;
+      }
+
+      .music-toggle:disabled {
+        cursor: default;
+        opacity: 0.7;
+      }
+
+      .music-toggle:focus-visible {
+        outline: 2px solid #bd7868;
+        outline-offset: 4px;
+      }
+
       .note {
         width: 100%;
         padding: clamp(1.75rem, 7vw, 3.25rem);
@@ -257,6 +282,10 @@
         <p class="gift-message" id="gift-message" lang="zh" role="status" hidden>生日快乐!!你的礼物是......100块(考虑到我的经济情况 还挺多的了嘿嘿)</p>
       </aside>
     </main>
+    <button class="music-toggle" type="button" data-music-toggle aria-pressed="false">
+      <span aria-hidden="true">♫</span>
+      <span data-music-label>play a little tune</span>
+    </button>
     <script>
       const comeBack = document.querySelector("#come-back");
       const aside = document.querySelector("#sister-aside");
@@ -289,5 +318,6 @@
         if (event.detail === 0) openGift();
       });
     </script>
+    <script src="music.js"></script>
   </body>
 </html>
